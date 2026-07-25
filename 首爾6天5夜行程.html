@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>首爾 6天5夜 路線圖 ｜ 7/26–7/31</title>
+<style>
+:root{
+  --bg:#0B0F14;
+  --panel:#121821;
+  --panel-2:#171F2A;
+  --line:#26323F;
+  --ink:#EAF0F6;
+  --ink-dim:#8FA0B3;
+  --ink-faint:#5A6B7D;
+  --overview:#F2C14E;
+  --d1:#1FAF6B;
+  --d2:#8A6FD6;
+  --d3:#F2632B;
+  --d4:#E4B93F;
+  --d5:#22A6E0;
+  --d6:#E0224E;
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(31,175,107,0.06), transparent 40%),
+    radial-gradient(circle at 88% 15%, rgba(138,111,214,0.07), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(34,166,224,0.06), transparent 45%);
+  pointer-events:none;
+  z-index:0;
+}
+.mono{font-family:"Roboto Mono","SFMono-Regular",Consolas,monospace;}
+h1,h2,h3{font-family:"Archivo Black","Noto Sans TC",sans-serif;margin:0;letter-spacing:0.01em;}
+
+/* ===== Header / line nav ===== */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(11,15,20,0.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{max-width:1100px;margin:0 auto;padding:14px 18px 0;}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+.brand .badge{
+  font-family:"Archivo Black",sans-serif;
+  background:var(--overview);color:#1a1200;
+  padding:3px 9px;border-radius:6px;font-size:12px;letter-spacing:0.08em;
+}
+.brand h1{font-size:19px;color:var(--ink);}
+.brand .sub{color:var(--ink-dim);font-size:12.5px;font-family:"Roboto Mono",monospace;}
+
+.linemap-nav{
+  display:flex;align-items:center;overflow-x:auto;
+  padding:6px 0 14px;gap:0;
+  scrollbar-width:thin;
+}
+.linemap-nav::-webkit-scrollbar{height:5px;}
+.linemap-nav::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px;}
+.stop{
+  position:relative;
+  flex:0 0 auto;
+  display:flex;flex-direction:column;align-items:center;
+  cursor:pointer;background:none;border:none;color:var(--ink-dim);
+  padding:0 20px;font-family:"Roboto Mono",monospace;
+}
+.stop:first-child{padding-left:4px;}
+.stop-track{
+  position:relative;width:100%;height:6px;display:flex;align-items:center;
+}
+.stop-track::before{
+  content:"";position:absolute;left:0;right:0;top:50%;height:3px;
+  background:var(--line);transform:translateY(-50%);
+}
+.stop:first-child .stop-track::before{left:50%;}
+.stop:last-child .stop-track::before{right:50%;}
+.dot{
+  position:relative;z-index:2;margin:0 auto;
+  width:16px;height:16px;border-radius:50%;
+  background:var(--panel);border:3px solid var(--dotcolor,#555);
+  transition:all .15s ease;
+}
+.stop.active .dot{
+  background:var(--dotcolor,#555);
+  box-shadow:0 0 0 4px rgba(255,255,255,0.06);
+}
+.stop-label{margin-top:8px;font-size:12px;white-space:nowrap;color:inherit;}
+.stop.active{color:var(--ink);}
+.stop.active .stop-label{font-weight:700;}
+.stop:hover .dot{transform:scale(1.15);}
+
+/* ===== main layout ===== */
+main{max-width:1100px;margin:0 auto;padding:28px 18px 80px;position:relative;z-index:1;}
+.page{display:none;}
+.page.active{display:block;animation:fade .35s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* ===== overview ===== */
+.hero{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(135deg, rgba(242,193,78,0.08), rgba(242,193,78,0.01));
+  padding:26px 24px;margin-bottom:22px;
+}
+.hero .eyebrow{font-family:"Roboto Mono",monospace;color:var(--overview);font-size:12.5px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;}
+.hero h2{font-size:26px;line-height:1.4;color:var(--ink);}
+.hero p{color:var(--ink-dim);margin-top:10px;font-size:14px;line-height:1.7;}
+
+.grid2{display:grid;grid-template-columns:1.1fr 1.4fr;gap:16px;margin-bottom:20px;}
+@media(max-width:760px){.grid2{grid-template-columns:1fr;}}
+
+.card{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--panel);padding:18px 20px;
+}
+.card h3{font-size:14px;color:var(--overview);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:12px;font-family:"Roboto Mono",monospace;font-weight:700;}
+.stay-name{font-size:19px;font-weight:700;margin-bottom:6px;}
+.stay-desc{color:var(--ink-dim);font-size:13.5px;line-height:1.7;margin-bottom:14px;}
+.linktags{display:flex;gap:8px;flex-wrap:wrap;}
+.linktag{
+  display:inline-flex;align-items:center;gap:5px;
+  border:1px solid var(--line);border-radius:20px;padding:6px 12px;
+  color:var(--ink);text-decoration:none;font-size:12.5px;
+  background:var(--panel-2);transition:.15s;
+}
+.linktag:hover{border-color:var(--overview);color:var(--overview);}
+
+/* route diagram on overview */
+.routewrap{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:22px 20px 8px;margin-bottom:20px;}
+.route-line{display:flex;align-items:flex-start;overflow-x:auto;padding-bottom:14px;gap:0;}
+.route-stop{flex:0 0 auto;width:150px;position:relative;padding:0 6px;cursor:pointer;text-align:center;}
+.route-stop .rtrack{height:5px;position:relative;display:flex;align-items:center;}
+.route-stop .rtrack::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;background:var(--line);transform:translateY(-50%);}
+.route-stop:first-child .rtrack::before{left:50%;}
+.route-stop:last-child .rtrack::before{right:50%;}
+.route-dot{width:20px;height:20px;border-radius:50%;margin:0 auto;position:relative;z-index:2;
+  background:var(--panel);border:4px solid var(--c,#666);}
+.route-num{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-family:"Roboto Mono",monospace;font-size:11px;color:var(--c,#666);font-weight:700;}
+.route-title{margin-top:10px;font-size:13px;font-weight:700;}
+.route-date{font-size:11px;color:var(--ink-faint);font-family:"Roboto Mono",monospace;margin-top:2px;}
+.route-stop:hover .route-dot{transform:scale(1.12);}
+
+/* transfer table */
+.transfer-table{width:100%;border-collapse:collapse;font-size:13px;}
+.transfer-table th{
+  text-align:left;color:var(--ink-faint);font-weight:600;
+  font-family:"Roboto Mono",monospace;font-size:11px;letter-spacing:0.05em;text-transform:uppercase;
+  padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.transfer-table td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);}
+.transfer-table tr:last-child td{border-bottom:none;}
+.transfer-table .dest{font-weight:700;}
+.transfer-table .dur{color:var(--overview);font-family:"Roboto Mono",monospace;white-space:nowrap;}
+
+.tip-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:760px){.tip-grid{grid-template-columns:1fr;}}
+.tip-item{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);}
+.tip-item b{display:block;color:var(--overview);font-size:12.5px;margin-bottom:4px;}
+.tip-item span{color:var(--ink-dim);font-size:12.5px;line-height:1.6;}
+
+/* ===== day pages ===== */
+.day-hero{border-radius:var(--radius);padding:22px 22px;margin-bottom:22px;position:relative;overflow:hidden;
+  border:1px solid var(--line); background:var(--panel);}
+.day-hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c,#666);}
+.day-hero .eyebrow{font-family:"Roboto Mono",monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--c,#666);margin-bottom:6px;padding-left:12px;}
+.day-hero h2{font-size:24px;padding-left:12px;}
+.day-hero .date{color:var(--ink-dim);font-size:13px;padding-left:12px;margin-top:4px;font-family:"Roboto Mono",monospace;}
+
+.timeline{position:relative;padding-left:34px;margin-bottom:26px;}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;background:var(--line);}
+.tl-item{position:relative;padding-bottom:26px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-dot{
+  position:absolute;left:-34px;top:2px;width:20px;height:20px;border-radius:50%;
+  background:var(--panel);border:4px solid var(--c,#666);z-index:2;
+}
+.tl-time{font-family:"Roboto Mono",monospace;font-size:12.5px;color:var(--c,#666);font-weight:700;margin-bottom:4px;letter-spacing:0.03em;}
+.tl-place{font-size:16.5px;font-weight:700;margin-bottom:6px;}
+.tl-desc{color:var(--ink-dim);font-size:13.5px;line-height:1.75;margin-bottom:8px;}
+.tl-tip{
+  font-size:12.5px;color:#C9D6E3;background:var(--panel-2);border-left:3px solid var(--c,#666);
+  padding:8px 12px;border-radius:0 8px 8px 0;margin-bottom:10px;line-height:1.6;
+}
+.tl-links{display:flex;gap:8px;flex-wrap:wrap;}
+
+.section-title{
+  display:flex;align-items:center;gap:10px;margin:32px 0 14px;
+}
+.section-title h3{font-size:14px;letter-spacing:0.05em;color:var(--ink);}
+.section-title .line-tick{width:20px;height:3px;background:var(--c,#666);border-radius:2px;}
+.section-title .count{font-family:"Roboto Mono",monospace;font-size:11px;color:var(--ink-faint);}
+
+.chip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;}
+.chip{
+  border:1px solid var(--line);border-radius:10px;background:var(--panel);
+  padding:12px 13px;
+}
+.chip-name{font-size:13.5px;font-weight:700;margin-bottom:3px;}
+.chip-note{font-size:11.5px;color:var(--ink-dim);line-height:1.5;margin-bottom:9px;min-height:1em;}
+.chip-links{display:flex;gap:6px;}
+
+.link-btn{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;padding:5px 9px;border-radius:7px;
+  text-decoration:none;color:var(--ink);border:1px solid var(--line);
+  background:var(--panel-2);white-space:nowrap;
+}
+.link-btn:hover{border-color:var(--c,#8FA0B3);color:var(--c,#fff);}
+.link-btn.naver{--c:#03C75A;}
+.link-btn.google{--c:#4285F4;}
+.link-btn.intro{--c:#F2C14E;}
+
+.note-card{
+  border:1px dashed var(--line);border-radius:10px;padding:14px 16px;
+  color:var(--ink-faint);font-size:13px;margin-bottom:24px;font-style:italic;line-height:1.7;
+}
+
+.daynav{
+  display:flex;justify-content:space-between;margin-top:36px;gap:10px;flex-wrap:wrap;
+}
+.daynav a{
+  flex:1;min-width:140px;
+  display:flex;flex-direction:column;gap:2px;
+  border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+  color:var(--ink);text-decoration:none;background:var(--panel);cursor:pointer;
+}
+.daynav a:hover{border-color:var(--ink-dim);}
+.daynav .arrow{font-size:11px;color:var(--ink-faint);font-family:"Roboto Mono",monospace;}
+.daynav .lbl{font-size:13.5px;font-weight:700;}
+.daynav .right{text-align:right;align-items:flex-end;}
+
+footer{text-align:center;color:var(--ink-faint);font-size:11.5px;padding:30px 18px 40px;font-family:"Roboto Mono",monospace;position:relative;z-index:1;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span class="badge">SEOUL LINE</span>
+      <h1>首爾 6天5夜行程路線圖</h1>
+      <span class="sub">2026.07.26 — 2026.07.31 ・ 住宿：LOTTE City Hotel Mapo</span>
+    </div>
+    <nav class="linemap-nav" id="lineNav"></nav>
+  </div>
+</header>
+
+<main id="mainArea"></main>
+
+<footer>製作於離線可瀏覽之單一 HTML 檔案 ・ 所有地點皆附 NAVER MAP／GOOGLE MAP 導航連結與介紹文章連結</footer>
+
+<script>
+/* ============ helper: link builders ============ */
+function naverLink(q){ return "https://map.naver.com/p/search/" + encodeURIComponent(q); }
+function googleLink(q){ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
+function introLink(name, custom){
+  if(custom) return custom;
+  return "https://www.google.com/search?q=" + encodeURIComponent(name + " 景點 介紹");
+}
+function esc(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+function linkButtons(name, opts){
+  opts = opts || {};
+  var q = opts.query || name;
+  var n = naverLink(q), g = googleLink(q), i = introLink(name, opts.intro);
+  return '<a class="link-btn naver" href="'+n+'" target="_blank" rel="noopener">🗺 NAVER</a>' +
+         '<a class="link-btn google" href="'+g+'" target="_blank" rel="noopener">📍 GOOGLE</a>' +
+         '<a class="link-btn intro" href="'+i+'" target="_blank" rel="noopener">📖 介紹</a>';
+}
+
+/* ============ DATA ============ */
+var stay = {
+  name:"LOTTE City Hotel Mapo",
+  desc:"位於孔德站旁，可直接轉乘 AREX 機場快線、地鐵5號線、6號線、京義中央線，是本次行程的交通樞紐與每日起訖點。",
+  query:"LOTTE City Hotel Mapo 서울"
+};
+
+var transferTable = [
+  {dest:"弘大入口站（Day1）", via:"孔德站搭 AREX", dur:"約10分鐘"},
+  {dest:"樂天百貨／明洞（乙支路入口站，Day2）", via:"5號線→乙支路4街站轉2號線→乙支路入口站", dur:"約10分鐘＋轉乘"},
+  {dest:"南山首爾塔（Day2）", via:"明洞商圈步行至南山纜車站，搭纜車上山", dur:"步行約15分＋纜車20–30分"},
+  {dest:"景福宮／北村韓屋村（安國站，Day3）", via:"2號線→乙支路3街站轉3號線→安國站2號出口", dur:"約15–20分鐘"},
+  {dest:"星空圖書館 COEX（三成站，Day4）", via:"2號線直達三成站6號出口 或 9號線奉恩寺站7號出口", dur:"約20–25分鐘"},
+  {dest:"聖水站（Day4）", via:"2號線直達", dur:"約20分鐘"},
+  {dest:"首爾站樂天超市（Day4）", via:"AREX 直達首爾站", dur:"約1站"},
+  {dest:"汝矣渡口站・漢江遊船（Day5）", via:"5號線（紫線）直達", dur:"約10分鐘"},
+  {dest:"仁川國際機場（Day6）", via:"AREX 普通車（每站皆停）", dur:"約1小時"}
+];
+
+var tips = [
+  {t:"電子入境卡 & SES", d:"入境前3天內至 www.e-arrivalcard.go.kr 完成電子入境卡（免費，效果同K-ETA）。年滿17歲、持台灣護照可申辦SES自動通關，減少排隊時間。"},
+  {t:"WOWPASS ／ T-money", d:"WOWPASS消費餘額（先儲值美金約200元）與 T-money 交通餘額是分開的兩個錢包，記得都要加值；一般 T-money 也可在地鐵站機台或超商（CU、GS25、7-11）現金加值。"},
+  {t:"換匯地點快查", d:"弘大7號出口 Money Box、弘大入口站藥局內 MONEY PLANET 無人換匯機（可選繁中、不收手續費）、聖水站3號出口聖水藥局、明洞站5號出口見CU右轉黃色招牌換匯處。"},
+  {t:"退稅流程", d:"多數店家滿₩15,000–30,000即可退稅：購物時出示護照索取退稅單→機場出境前自助退稅機掃描護照與退稅單→超過₩75,000需海關蓋章查驗物品→安檢後再至指定退稅處掃描一次才完成。"},
+  {t:"電壓與網路", d:"韓國電壓220V，插座與台灣不同，建議自備變壓器／萬國轉接頭。上網可用酷遊卡（實體卡＋eSIM）或機場SK Telecom櫃檯辦理實體SIM。"},
+  {t:"禮儀提醒", d:"廁所多在地鐵站內；「堂食」＝內用，用餐後需自行收拾分類；外送餐點不可在店內食用；地鐵博愛座／粉色孕婦座請不要坐。"}
+];
+
+var days = [
+  {
+    id:1, color:"var(--d1)", short:"D1", date:"7/26（日）",
+    title:"抵達首爾・弘大商圈初體驗",
+    subtitle:"入境仁川 → 飯店 Check-in → 弘大商圈 → 晚餐 → 回孔德",
+    timeline:[
+      {time:"抵達", place:"仁川國際機場 Incheon Airport", query:"인천국제공항",
+       desc:"下機後常需先搭接駁電車前往入關處。沿著「입국심사 / Immigration」指標前進，外國旅客走左側通道；建議在飛機上或入關前先填好入國申告書（若已完成線上電子入境卡則可省略紙本）。",
+       tip:"持台灣護照入境南韓免簽；入境需完成電子入境卡（抵達前3天內於 www.e-arrivalcard.go.kr 申請），有申辦 SES 自動通關者可加速通關。過海關後行李轉盤看板可查詢行李轉盤號碼。"},
+      {time:"", place:"仁川機場 SK Telecom Roaming Center", query:"인천공항 SK텔레콤 로밍센터",
+       desc:"1樓入境大廳西側櫃檯（近F出口）24小時營業，東側櫃檯（近A出口）06:00–22:00。需準備護照正本、預訂憑證(QR Code)與信用卡，抽號碼牌後由櫃檯人員協助換卡、設定並測試訊號。",
+       tip:"雙卡手機：將行動數據切換到韓國SIM卡，並開啟該卡的數據漫遊功能；主卡可維持原語音語系以接收原號碼簡訊。"},
+      {time:"", place:"仁川機場 → 孔德站（AREX 普通車）", query:"공덕역",
+       desc:"搭乘AREX普通車，每站皆停，約1小時可達孔德站，票價約₩4,450（使用T-money）。可於機場先購買WOWPASS卡儲值美金作消費用，另需替T-money交通功能加值韓元。",
+       tip:"月台在樓下需走手扶梯下去；橘色是直達車，藍色是普通車，別搭錯。"},
+      {time:"15:00", place:"LOTTE City Hotel Mapo", query:"LOTTE City Hotel Mapo",
+       desc:"抵達飯店辦理Check-in、寄放行李。飯店緊鄰孔德站，可轉乘AREX、5號線、6號線與京義中央線，是後續每天行程的起訖點。",
+       tip:""},
+      {time:"16:30", place:"孔德站 → 弘大入口站", query:"홍대입구역",
+       desc:"由孔德站搭AREX約10分鐘可達弘大入口站。9號出口通往熱鬧商圈，8號出口一帶則是商店與美食聚集地。",
+       tip:""},
+      {time:"17:00–21:00", place:"弘大商圈 逛街＋晚餐", query:"홍대 거리",
+       desc:"弘大是首爾最有活力的年輕商圈之一，街頭表演、潮流服飾與美食小吃林立。7號出口有Money Box換匯所；弘大入口站藥局內也設有MONEY PLANET無人換匯機（可切換繁體中文介面、不收手續費，掃描護照後投入現金即可兌換）。",
+       tip:"逛街重點：9號出口 Foot Locker（Nike、New Balance、Asics等）／8號出口 Musinsa。",
+       intro:"https://bobbytravel.tw/hongdae/"},
+      {time:"21:00", place:"弘大入口站 → 孔德站", query:"공덕역",
+       desc:"搭地鐵返回孔德站，回飯店休息，結束第一天行程。", tip:""}
+    ],
+    chipGroups:[
+      {title:"弘大晚餐口袋名單", items:[
+        {name:"Kim Suk Sung BBQ 烤肉", note:"弘大9號出口，蜜雪冰城斜對面，蟹醬拌飯、螃蟹料理"},
+        {name:"喉嚨水芹菜烤肉", note:""},
+        {name:"百年百歲土種蔘雞湯", note:""},
+        {name:"國藍寶 KUKBOGAM Hongdae", note:"馬鈴薯排骨湯，24小時營業，可點2人套餐"},
+        {name:"李太祖脊骨土豆湯", note:"馬鈴薯排骨湯"},
+        {name:"Isaac Toast", note:""},
+        {name:"匠人辣炒雞", note:"營業 11:30–24:00"},
+        {name:"Maple Tree House", note:"烤肉"},
+        {name:"神仙雪濃湯", note:"明洞站6號出口，24小時營業"}
+      ]}
+    ]
+  },
+  {
+    id:2, color:"var(--d2)", short:"D2", date:"7/27（一）",
+    title:"樂天百貨・明洞・南山塔夜景",
+    subtitle:"孔德 → 樂天百貨 → 明洞 → 南山塔 → 回孔德",
+    timeline:[
+      {time:"10:00", place:"孔德站 → 樂天百貨（明洞總店）", query:"롯데백화점 본점",
+       desc:"在孔德站搭5號線（往東大門歷史文化公園／往十里方向）到乙支路4街站，轉乘2號線（往乙支路入口／市廳方向）坐1站到乙支路入口站，出7號或8號出口可直接連到樂天百貨地下樓層，約10:50到達。",
+       tip:""},
+      {time:"約10:50", place:"樂天百貨總店／樂天免稅店", query:"롯데백화점 본점",
+       desc:"韓國第一大百貨公司，總店由百貨本館、AVENUEL精品館與LOTTE Young Plaza三棟建築組成；9–12樓的樂天免稅店品牌最多、商品最齊全，是伴手禮與美妝一次購足的熱門地點。",
+       tip:"", intro:"https://bobbytravel.tw/myeongdong/"},
+      {time:"", place:"明洞商圈", query:"명동 거리",
+       desc:"樂天百貨步行約15分鐘可達明洞商圈；也可由乙支路入口6號出口出來直走，一路串連各式潮牌、美妝與伴手禮店。",
+       tip:"", intro:"https://bobbytravel.tw/myeongdong/"},
+      {time:"18:30", place:"明洞 → 南山纜車站", query:"남산케이블카 승강장",
+       desc:"從明洞商圈往明洞站／Pacific Hotel方向走，步行到南山纜車站約15分鐘；現場排隊＋纜車上山約需20–30分鐘。",
+       tip:"南山戶外手扶梯約09:00–23:00營運，纜車約10:00–23:00，最後售票約22:30。不需特別購買塔內觀景台票，塔外視野已經很美。"},
+      {time:"19:00–21:00", place:"南山首爾塔 N Seoul Tower", query:"N서울타워",
+       desc:"首爾地標之一，登高可俯瞰整座城市的百萬夜景，塔外觀景平台與愛情鎖牆是熱門拍照點。",
+       tip:"", intro:"https://bobbyfun.tw/2024-01-21-2781/"},
+      {time:"21:00後", place:"南山塔 → 孔德站", query:"공덕역",
+       desc:"回程有兩種方式：①南山塔下山走回明洞站，搭4號線到首爾站，轉AREX或1站地鐵到孔德站；②直接從南山塔叫車回飯店。",
+       tip:""}
+    ],
+    chipGroups:[
+      {title:"明洞逛街清單", items:[
+        {name:"ept 鞋子", note:""},{name:"nyu nyu 飾品", note:""},{name:"Nick Nicole", note:""},
+        {name:"JUUNEEDU", note:"睡衣"},{name:"Sinoon", note:"衣服"},{name:"hetras", note:"香氛，可當伴手禮"},
+        {name:"covernat", note:"男女休閒服飾"},{name:"Kodak", note:""},{name:"Martin Kim", note:""},
+        {name:"emis", note:"帽子"},{name:"MARITHE", note:"注意周邊有仿冒店"},{name:"Rockfish", note:"芭蕾舞鞋"},
+        {name:"ALAND", note:"潮牌集合店"},{name:"Olive Young", note:""},{name:"DAISO", note:""},
+        {name:"Music Korea", note:"各種專輯"},{name:"Wappen House", note:"燙印吊標"},{name:"168cm", note:"手機殼／支架"},
+        {name:"HBAF", note:"堅果專賣店"},{name:"MUSINSA", note:""},{name:"明洞熊貓藥局", note:"9折，現場退稅"},
+        {name:"漫畫卡通街 Zaemiro", note:"明洞地鐵3號出口後左轉，拍照打卡"}
+      ]},
+      {title:"明洞美食清單", items:[
+        {name:"烏達里家", note:"爆蛋醬蟹"},{name:"Gonggangab", note:"焦糖布丁牛奶刨冰"},
+        {name:"Musoe", note:"水芹菜烤豬五花，有中文菜單"},{name:"Cream chic", note:"咖啡提拉米蘇"},
+        {name:"明洞家48", note:"各式韓食"},{name:"PURADAK CHICKEN", note:"炸雞"},
+        {name:"滿足豬腳", note:""},{name:"明洞客棧", note:"MARITHE店2樓，馬鈴薯cheese煎餅、燉排骨"},
+        {name:"尾浦家明洞店", note:"醬蟹、釜飯"},{name:"水刺醬蟹", note:""},
+        {name:"明洞韓國烤肉", note:"明洞站6號出口，貢茶旁邊"}
+      ]}
+    ]
+  },
+  {
+    id:3, color:"var(--d3)", short:"D3", date:"7/28（二）",
+    title:"景福宮・北村韓屋村・益善洞・DDP",
+    subtitle:"孔德 → 景福宮 → 北村韓屋村 → 益善洞 → 東大門DDP → 汗蒸幕",
+    timeline:[
+      {time:"10:30", place:"孔德站 → 安國站", query:"안국역",
+       desc:"由孔德站搭2號線（綠線，經過7站）到乙支路3街，轉3號線（橘線，經過2站）到安國站，出2號出口，步行約10分鐘可達北村韓屋村。",
+       tip:""},
+      {time:"12:00–12:15", place:"景福宮 → 北村韓屋村", query:"북촌한옥마을",
+       desc:"景福宮是首爾規模最大、保存最完好的宮殿；接著步行加上坡約15分鐘可抵北村韓屋村。北村比較適合「散步＋拍照」，不用每條巷弄都鑽，建議挑幾個巷弄拍照，留體力給後面的益善洞。",
+       tip:"", intro:"https://bobbyfun.tw/bukchon-hanok-village/"},
+      {time:"14:00–14:20", place:"北村韓屋村 → 益善洞", query:"익선동 한옥거리",
+       desc:"移動時間約20分鐘，沿路很適合拍照。",
+       tip:""},
+      {time:"14:20–18:30", place:"益善洞", query:"익선동 한옥거리",
+       desc:"益善洞是越到下午越有味道的韓屋改建咖啡廳與小店聚落，適合在此享用晚餐；仁寺洞、鐘路2街也在步行範圍內。",
+       tip:""},
+      {time:"", place:"東大門設計廣場 DDP", query:"동대문디자인플라자",
+       desc:"由建築師Zaha Hadid設計的未來感地標建築，鐘路區（東大門）一帶還有復古叮叮車與Hyundai Outlet可順遊。",
+       tip:"", intro:"https://bobbytravel.tw/dongdaemun/"},
+      {time:"晚間", place:"汗蒸幕", query:"찜질방 동대문",
+       desc:"兩個選擇：SPAREX東大門店（Good Morning City B3，東大門歷史文化公園站14號出口直達大樓）；SPAREX東廟店（1、6號線東廟站6號出口，Mega Square 12、13樓，13樓櫃檯買票、12樓進行汗蒸）。",
+       tip:""},
+      {time:"21:30後", place:"回孔德站", query:"공덕역",
+       desc:"結束第三天行程，搭地鐵返回孔德站。", tip:""}
+    ],
+    chipGroups:[
+      {title:"安國站周邊美食", items:[
+        {name:"土俗村蔘雞湯", note:"午餐首選"},
+        {name:"Jayeon Do", note:"鹽麵包"},
+        {name:"小夏鹽田", note:""},
+        {name:"Gwangjujip 烤肉", note:"鐘路3街6號出口，藍色帳篷／三角窗，烤肉一條街"}
+      ]}
+    ]
+  },
+  {
+    id:4, color:"var(--d4)", short:"D4", date:"7/29（三）",
+    title:"星空圖書館・聖水洞・首爾站樂天超市",
+    subtitle:"孔德 → 星空圖書館(COEX) → 聖水 → 首爾站樂天超市 → 回孔德",
+    timeline:[
+      {time:"10:30", place:"孔德站 → 星空圖書館 Starfield Library", query:"별마당도서관",
+       desc:"兩種路線可達：①搭2號線（綠線）到三成站6號出口，跟著指標往Starfield COEX Mall走約5分鐘，先經過SMTOWN博物館，再從側方商場玻璃門進入，直走約3分鐘即達；②搭9號線（黃線）到奉恩寺站7號出口，步行約8分鐘。",
+       tip:"", intro:"https://bobbyfun.tw/2024-01-21-2778/"},
+      {time:"14:00", place:"聖水站", query:"성수역",
+       desc:"從聖水站3號出口、Prada對面那條街開始逛，是近年首爾年輕人最愛的文青潮牌商圈。",
+       tip:"", intro:"https://bobbytravel.tw/seongsu-dong/"},
+      {time:"19:00", place:"聖水 → 首爾站樂天超市", query:"서울역",
+       desc:"從聖水站搭地鐵前往首爾站，轉往 LOTTE MART ZETTAPLEX Seoul Station。",
+       tip:""},
+      {time:"20:00–21:30", place:"首爾站樂天超市 LOTTE MART ZETTAPLEX", query:"롯데마트 제타플렉스 서울역점",
+       desc:"超市營業時間約10:00–00:00。韓元消費滿10萬結一次帳可換得一個購物袋。",
+       tip:"滿3萬韓元以上可辦理退稅，記得拿退稅單到機場退稅。"},
+      {time:"21:30", place:"首爾站 → 孔德站", query:"공덕역",
+       desc:"搭AREX一站即回孔德站，結束第四天行程。", tip:""}
+    ],
+    chipGroups:[
+      {title:"聖水洞逛街清單", items:[
+        {name:"Hetras", note:"平價香氛"},{name:"KITH", note:"潮店"},{name:"Musinsa standard", note:"球鞋"},
+        {name:"Nyunyu Lab", note:"眼鏡款式"},{name:"ept", note:"布鞋"},{name:"Blue elephant", note:"眼鏡"},
+        {name:"Brandy Melville", note:""},{name:"Subdued", note:"平價服飾"},{name:"Beidelli", note:"平價服飾"},
+        {name:"29cm.home", note:"燈飾"},{name:"STAND OIL", note:"包包"},{name:"emis", note:"帽子"},
+        {name:"Minitmute", note:"包包"},{name:"NYU NYU", note:"飾品"}
+      ]},
+      {title:"聖水洞美食清單", items:[
+        {name:"Maman Gelato", note:"義式冰淇淋"},{name:"Rafre Fruit", note:"草莓千層蛋糕"},
+        {name:"自然島鹽可頌麵包", note:"建議先去右手邊櫃檯買單"},{name:"韓貞仙水果麻糬", note:""},
+        {name:"MeiTawang Egg Tart", note:"海鹽蛋塔"},{name:"Cafe Onion Seongsu", note:""},
+        {name:"Milky shop", note:"焦糖奶油夾心餅乾，適合伴手禮"},{name:"無垢屋", note:"蔘雞湯"},
+        {name:"安木豬肉湯飯", note:""},{name:"祖傳三代馬鈴薯排骨湯", note:""},
+        {name:"陵洞水芹菜牛肉湯", note:"生牛肉拌飯"}
+      ]}
+    ]
+  },
+  {
+    id:5, color:"var(--d5)", short:"D5", date:"7/30（四）",
+    title:"汝矣島夜遊漢江",
+    subtitle:"白天彈性時間 → 回飯店整裝 → 汝矣渡口站 → 漢江遊船夜景",
+    timeline:[
+      {time:"白天", place:"彈性時間", query:"",
+       desc:"原本考慮過Starfield商場內的AQUA FIELD汗蒸幕或SPAREX東大門店，後續調整為保留白天彈性時間、提早回飯店整裝，把體力留給傍晚的漢江夜遊行程。",
+       tip:"", isNote:true},
+      {time:"16:30", place:"務必回到 LOTTE City Hotel Mapo", query:"LOTTE City Hotel Mapo",
+       desc:"晚上要搭乘漢江遊覽船，記得提前回飯店整理準備。", tip:""},
+      {time:"17:10", place:"飯店 → 孔德站 → 汝矣渡口站", query:"여의나루역",
+       desc:"孔德站搭5號線（紫線）約10分鐘到汝矣渡口站（Yeouinaru），出3號出口，步行約8–10分鐘即可到達E-Land Cruise售票處。",
+       tip:""},
+      {time:"18:00", place:"E-Land Cruise 售票中心（汝矣島碼頭）", query:"이랜드크루즈 매표소",
+       desc:"抵達售票中心準備換票。",
+       tip:"", intro:"https://www.kkday.com/zh-tw/blog/31812/asia-korea-seoul-hangang-cruise-ship"},
+      {time:"18:20", place:"換票", query:"이랜드크루즈 매표소",
+       desc:"出示電子憑證及護照（或其他身分證件）換成實體船票，部分票種需現場填寫搭船資料。", tip:""},
+      {time:"18:40", place:"開始排隊登船", query:"여의도 한강공원 선착장", desc:"", tip:""},
+      {time:"19:00", place:"開船", query:"여의도 한강공원",
+       desc:"漢江遊覽船從汝矣島碼頭出發，沿途可欣賞漢江夜景與著名的盤浦大橋彩虹噴泉。",
+       tip:"盤浦大橋彩虹噴泉噴發時間：19:30、20:00、20:30。"},
+      {time:"回程參考", place:"740號公車", query:"반포한강공원 버스정류장",
+       desc:"若走陸路回程，可搭乘740號公車於「649-1 Banpo-dong（盤浦漢江公園）」站上下車。", tip:""}
+    ],
+    chipGroups:[]
+  },
+  {
+    id:6, color:"var(--d6)", short:"D6", date:"7/31（五）",
+    title:"退房・前往仁川機場",
+    subtitle:"飯店退房 → 孔德站 → 仁川機場 → 出境退稅",
+    timeline:[
+      {time:"8:30–9:00am", place:"飯店退房，出發前往機場", query:"공덕역",
+       desc:"退房後由孔德站搭AREX前往仁川機場；建議搭到首爾站再轉乘往仁川機場方向的列車，比較容易有位子坐。",
+       tip:""},
+      {time:"", place:"仁川機場入境動線提醒", query:"인천국제공항 제1터미널",
+       desc:"抵達第1航廈後往二樓走、過空橋即可到T1，繼續往上走，出境樓層在3樓；前往登機口需搭乘《航站列車》（僅1站），出站後搭電扶梯即達候機樓。",
+       tip:""},
+      {time:"", place:"仁川機場退稅", query:"인천공항 세관 환급",
+       desc:"退稅機器位於三樓E、J報到台附近。機台選擇繁體中文介面，掃描護照、掃描店家開立的退稅單，完成後即退還現金。",
+       tip:"單筆退稅金額超過₩75,000，須先完成海關檢查蓋章，再前往28號登機口辦理退稅。"}
+    ],
+    chipGroups:[]
+  }
+];
+
+/* ============ RENDER ============ */
+var mainArea = document.getElementById("mainArea");
+var lineNav = document.getElementById("lineNav");
+
+function buildNav(){
+  var pages = [{id:"overview", short:"OV", date:"總覽", color:"var(--overview)"}].concat(
+    days.map(function(d){ return {id:"day"+d.id, short:d.short, date:d.date, color:d.color}; })
+  );
+  lineNav.innerHTML = pages.map(function(p){
+    return '<button class="stop" data-target="'+p.id+'" style="--dotcolor:'+p.color+'">' +
+      '<div class="stop-track"><div class="dot"></div></div>' +
+      '<div class="stop-label">'+p.short+'</div>' +
+      '</button>';
+  }).join("");
+  lineNav.querySelectorAll(".stop").forEach(function(btn){
+    btn.addEventListener("click", function(){ showPage(btn.dataset.target); });
+  });
+}
+
+function renderOverview(){
+  var html = '';
+  html += '<section class="hero"><div class="eyebrow">Seoul ・ 6 Days 5 Nights</div>' +
+    '<h2>像搭地鐵一樣，一站一站玩遍首爾</h2>' +
+    '<p>7/26 抵達仁川機場，7/31 退房返程。以孔德站為中心放射狀展開六天路線：弘大、明洞南山、景福宮北村益善洞、COEX星空圖書館聖水、漢江夜遊，最後從孔德站直達機場。點選上方或下方的站點即可跳轉到對應天數。</p></section>';
+
+  html += '<div class="routewrap"><div class="section-title"><span class="line-tick" style="--c:var(--overview)"></span><h3>六天路線總覽</h3></div>';
+  html += '<div class="route-line">';
+  days.forEach(function(d){
+    html += '<div class="route-stop" data-target="day'+d.id+'" style="--c:'+d.color+'">' +
+      '<div class="rtrack"><div class="route-dot"><span class="route-num">D'+d.id+'</span></div></div>' +
+      '<div class="route-title">'+esc(d.title)+'</div>' +
+      '<div class="route-date">'+esc(d.date)+'</div>' +
+      '</div>';
+  });
+  html += '</div></div>';
+
+  html += '<div class="grid2">';
+  html += '<div class="card"><h3>住宿資訊</h3><div class="stay-name">'+esc(stay.name)+'</div>' +
+    '<div class="stay-desc">'+esc(stay.desc)+'</div>' +
+    '<div class="linktags">' + linkButtons(stay.name, {query:stay.query}) + '</div></div>';
+
+  html += '<div class="card"><h3>從住宿地出發・轉乘速查表</h3><table class="transfer-table"><thead><tr><th>目的地</th><th>轉乘方式</th><th>時間</th></tr></thead><tbody>';
+  transferTable.forEach(function(r){
+    html += '<tr><td class="dest">'+esc(r.dest)+'</td><td>'+esc(r.via)+'</td><td class="dur">'+esc(r.dur)+'</td></tr>';
+  });
+  html += '</tbody></table></div>';
+  html += '</div>';
+
+  html += '<div class="card" style="margin-bottom:20px;"><h3>行前實用資訊</h3><div class="tip-grid">';
+  tips.forEach(function(t){
+    html += '<div class="tip-item"><b>'+esc(t.t)+'</b><span>'+esc(t.d)+'</span></div>';
+  });
+  html += '</div></div>';
+
+  return html;
+}
+
+function renderDay(d, idx){
+  var html = '';
+  html += '<div class="day-hero" style="--c:'+d.color+'">' +
+    '<div class="eyebrow">Day '+d.id+' ・ '+esc(d.date)+'</div>' +
+    '<h2>'+esc(d.title)+'</h2>' +
+    '<div class="date">'+esc(d.subtitle)+'</div></div>';
+
+  html += '<div class="timeline">';
+  d.timeline.forEach(function(t){
+    if(t.isNote){
+      html += '<div class="tl-item"><div class="tl-dot" style="--c:'+d.color+';opacity:.5"></div>' +
+        '<div class="tl-time" style="--c:'+d.color+'">'+esc(t.time)+'</div>' +
+        '<div class="note-card">'+esc(t.desc)+'</div></div>';
+      return;
+    }
+    html += '<div class="tl-item">' +
+      '<div class="tl-dot" style="--c:'+d.color+'"></div>' +
+      (t.time ? '<div class="tl-time" style="--c:'+d.color+'">'+esc(t.time)+'</div>' : '') +
+      '<div class="tl-place">'+esc(t.place)+'</div>' +
+      (t.desc ? '<div class="tl-desc">'+esc(t.desc)+'</div>' : '') +
+      (t.tip ? '<div class="tl-tip" style="--c:'+d.color+'">💡 '+esc(t.tip)+'</div>' : '') +
+      '<div class="tl-links">'+linkButtons(t.place, {query:t.query, intro:t.intro})+'</div>' +
+      '</div>';
+  });
+  html += '</div>';
+
+  (d.chipGroups||[]).forEach(function(g){
+    html += '<div class="section-title"><span class="line-tick" style="--c:'+d.color+'"></span><h3>'+esc(g.title)+'</h3><span class="count">'+g.items.length+' 個地點</span></div>';
+    html += '<div class="chip-grid">';
+    g.items.forEach(function(it){
+      html += '<div class="chip"><div class="chip-name">'+esc(it.name)+'</div>' +
+        '<div class="chip-note">'+esc(it.note||"")+'</div>' +
+        '<div class="chip-links">'+linkButtons(it.name)+'</div></div>';
+    });
+    html += '</div>';
+  });
+
+  var prev = idx===0 ? {id:"overview", lbl:"總覽"} : {id:"day"+days[idx-1].id, lbl:days[idx-1].title};
+  var next = idx===days.length-1 ? null : {id:"day"+days[idx+1].id, lbl:days[idx+1].title};
+  html += '<div class="daynav">';
+  html += '<a data-target="'+prev.id+'"><span class="arrow">← 上一站</span><span class="lbl">'+esc(prev.lbl)+'</span></a>';
+  if(next){
+    html += '<a class="right" data-target="'+next.id+'"><span class="arrow">下一站 →</span><span class="lbl">'+esc(next.lbl)+'</span></a>';
+  } else {
+    html += '<a class="right" data-target="overview"><span class="arrow">回到 →</span><span class="lbl">總覽</span></a>';
+  }
+  html += '</div>';
+
+  return html;
+}
+
+function buildPages(){
+  var html = '<div class="page" id="page-overview">' + renderOverview() + '</div>';
+  days.forEach(function(d, idx){
+    html += '<div class="page" id="page-day'+d.id+'">' + renderDay(d, idx) + '</div>';
+  });
+  mainArea.innerHTML = html;
+  mainArea.querySelectorAll("[data-target]").forEach(function(el){
+    el.addEventListener("click", function(){ showPage(el.dataset.target); });
+  });
+}
+
+function showPage(id){
+  document.querySelectorAll(".page").forEach(function(p){ p.classList.remove("active"); });
+  var target = document.getElementById("page-"+id);
+  if(target) target.classList.add("active");
+  document.querySelectorAll(".stop").forEach(function(s){
+    s.classList.toggle("active", s.dataset.target === id);
+  });
+  window.scrollTo({top:0, behavior:"smooth"});
+  try{ history.replaceState(null,"","#"+id); }catch(e){}
+}
+
+buildNav();
+buildPages();
+var initial = (location.hash || "#overview").replace("#","");
+if(!document.getElementById("page-"+initial)) initial = "overview";
+showPage(initial);
+</script>
+</body>
+</html>
